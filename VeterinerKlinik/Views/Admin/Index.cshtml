@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h1>Veteriner Kliniği Yönetim Paneli</h1>
+<p>Hoş geldiniz, @User.Identity?.Name</p>
+
+<div class="row g-3 mt-3">
+    @foreach (var baslik in new[] {
+        "Hizmet Yönetimi",
+        "Veteriner Yönetimi",
+        "Çalışma Saatleri",
+        "Evcil Hayvan Yönetimi",
+        "Aşı Kayıtları",
+        "Randevu Yönetimi"
+    })
+    {
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>@baslik</h5>
+                </div>
+            </div>
+        </div>
+    }
+</div>
