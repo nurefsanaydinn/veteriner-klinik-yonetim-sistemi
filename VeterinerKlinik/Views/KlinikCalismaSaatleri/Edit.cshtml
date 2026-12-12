@@ -1,0 +1,57 @@
+@model VeterinerKlinik.Models.KlinikCalismaSaati
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>KlinikCalismaSaati</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Gun" class="control-label"></label>
+                <select asp-for="Gun" class="form-select">
+                    <option value="1">Pazartesi</option>
+                    <option value="2">Salı</option>
+                    <option value="3">Çarşamba</option>
+                    <option value="4">Perşembe</option>
+                    <option value="5">Cuma</option>
+                    <option value="6">Cumartesi</option>
+                    <option value="0">Pazar</option>
+                </select>
+                <span asp-validation-for="Gun" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AcilisSaati" class="control-label"></label>
+                <input asp-for="AcilisSaati" class="form-control" />
+                <span asp-validation-for="AcilisSaati" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="KapanisSaati" class="control-label"></label>
+                <input asp-for="KapanisSaati" class="form-control" />
+                <span asp-validation-for="KapanisSaati" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="AcikMi" /> @Html.DisplayNameFor(model => model.AcikMi)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

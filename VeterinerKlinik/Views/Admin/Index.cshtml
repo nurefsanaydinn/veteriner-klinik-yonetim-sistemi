@@ -6,21 +6,60 @@
 <p>Hoş geldiniz, @User.Identity?.Name</p>
 
 <div class="row g-3 mt-3">
-    @foreach (var baslik in new[] {
-        "Hizmet Yönetimi",
-        "Veteriner Yönetimi",
-        "Çalışma Saatleri",
-        "Evcil Hayvan Yönetimi",
-        "Aşı Kayıtları",
-        "Randevu Yönetimi"
-    })
-    {
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5>@baslik</h5>
-                </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Hizmet Yönetimi</h5>
+                <p>Hizmetleri ve ücretleri düzenleyin.</p>
+                <a asp-controller="Hizmetler" asp-action="Index"
+                   class="btn btn-primary">Yönet</a>
             </div>
         </div>
-    }
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Veteriner Yönetimi</h5>
+                <p>Veterinerleri ve hizmetlerini düzenleyin.</p>
+                <a asp-controller="Veterinerler" asp-action="Index"
+                   class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Klinik Çalışma Saatleri</h5>
+                <p>Kliniğin açık olduğu saatleri belirleyin.</p>
+                <a asp-controller="KlinikCalismaSaatleri" asp-action="Index"
+                   class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Veteriner Müsaitlikleri</h5>
+                <p>Veterinerlerin çalışma saatlerini düzenleyin.</p>
+                <a asp-controller="Musaitlikler" asp-action="Index"
+                   class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Kullanıcı Yönetimi</h5>
+                <p>Kullanıcılara veteriner yetkisi verin.</p>
+                <a asp-controller="Admin" asp-action="Kullanicilar"
+                   class="btn btn-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+
 </div>

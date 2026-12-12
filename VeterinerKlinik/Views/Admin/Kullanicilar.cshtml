@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+
+<h1>Kullanıcı Yönetimi</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>E-posta</th>
+            <th>Mevcut Rol</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kullanici in Model)
+        {
+            <tr>
+                <td>@kullanici.Email</td>
+                <td>Üye</td>
+                <td>
+                    <form asp-action="VeterinerYap" method="post">
+                        <input type="hidden" name="id" value="@kullanici.Id" />
+                        <button type="submit" class="btn btn-primary">
+                            Veteriner Yap
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Admin Paneline Dön
+</a>
