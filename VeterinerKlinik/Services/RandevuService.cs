@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VeterinerKlinik.Data;
 using VeterinerKlinik.Models;
+using System.Data;
 
 namespace VeterinerKlinik.Services
 {
@@ -12,7 +13,42 @@ namespace VeterinerKlinik.Services
         {
             _context = context;
         }
+        public async Task<(Randevu? Randevu, string? Hata)>
+    RandevuOlusturAsync(
+        Randevu randevu,
+        string kullaniciId,
+        bool adminMi)
+        {
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
 
+            var hayvan = await _context.EvcilHayvanlar
+                .FirstOrDefaultAsync(h =>
+                    h.Id == randevu.EvcilHayvanId);
+
+            if (hayvan == null)
+                return (null, "Evcil hayvan bulunamadı.");
+
+            if (!adminMi && hayvan.SahipId != kullaniciId)
+                return (null, "Bu hayvan için randevu oluşturamazsınız.");
+
+            var hata = await RandevuKontrolAsync(randevu);
+
+            if (hata != null)
+                return (null, hata);
+
+            randevu.Id = 0;
+            randevu.Durum = RandevuDurumu.Bekliyor;
+            randevu.MuayeneNotu = null;
+
+            _context.Randevular.Add(randevu);
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return (randevu, null);
+        }
         public async Task<string?> RandevuKontrolAsync(
             Randevu randevu)
         {
