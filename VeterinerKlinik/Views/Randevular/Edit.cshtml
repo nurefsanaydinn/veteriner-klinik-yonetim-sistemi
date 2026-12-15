@@ -1,0 +1,77 @@
+@model VeterinerKlinik.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Düzenle";
+}
+
+<h1>Randevu Düzenle</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="EvcilHayvanId">Evcil Hayvan</label>
+                <select asp-for="EvcilHayvanId"
+                        class="form-select"
+                        asp-items="ViewBag.EvcilHayvanId">
+                    <option value="">Hayvan seçiniz</option>
+                </select>
+                <span asp-validation-for="EvcilHayvanId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="HizmetId">Hizmet</label>
+                <select asp-for="HizmetId"
+                        class="form-select"
+                        asp-items="ViewBag.HizmetId">
+                    <option value="">Hizmet seçiniz</option>
+                </select>
+                <span asp-validation-for="HizmetId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="VeterinerId">Veteriner</label>
+                <select asp-for="VeterinerId"
+                        class="form-select"
+                        asp-items="ViewBag.VeterinerId">
+                    <option value="">Veteriner seçiniz</option>
+                </select>
+                <span asp-validation-for="VeterinerId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BaslangicTarihi">
+                    Randevu Tarihi ve Saati
+                </label>
+                <input asp-for="BaslangicTarihi"
+                       type="datetime-local"
+                       class="form-control" />
+                <span asp-validation-for="BaslangicTarihi"
+                      class="text-danger"></span>
+            </div>
+
+            <p class="text-muted">
+                Randevu süresi ve ücret otomatik hesaplanacaktır.
+            </p>
+
+            <button type="submit" class="btn btn-primary">
+                Değişiklikleri Kaydet
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Listeye Dön
+            </a>
+
+        </form>
+    </div>
+</div>

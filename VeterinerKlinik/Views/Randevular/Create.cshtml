@@ -1,0 +1,140 @@
+@model VeterinerKlinik.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Oluştur";
+}
+
+<h1>Randevu Oluştur</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="EvcilHayvanId">Evcil Hayvan</label>
+                <select asp-for="EvcilHayvanId"
+                        class="form-select"
+                        asp-items="ViewBag.EvcilHayvanId">
+                    <option value="">Hayvan seçiniz</option>
+                </select>
+                <span asp-validation-for="EvcilHayvanId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="HizmetId">Hizmet</label>
+                <select asp-for="HizmetId"
+                        class="form-select"
+                        asp-items="ViewBag.HizmetId">
+                    <option value="">Hizmet seçiniz</option>
+                </select>
+                <span asp-validation-for="HizmetId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="VeterinerId">Veteriner</label>
+                <select asp-for="VeterinerId"
+                        class="form-select"
+                        asp-items="ViewBag.VeterinerId">
+                    <option value="">Veteriner seçiniz</option>
+                </select>
+                <span asp-validation-for="VeterinerId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BaslangicTarihi">
+                    Randevu Tarihi ve Saati
+                </label>
+                <input asp-for="BaslangicTarihi"
+                       type="datetime-local"
+                       class="form-control" />
+                <span asp-validation-for="BaslangicTarihi"
+                      class="text-danger"></span>
+            </div>
+
+            <p class="text-muted">
+                Randevu süresi ve ücret, seçilen hizmete göre
+                otomatik belirlenecektir.
+            </p>
+
+            <button type="submit" class="btn btn-primary">
+                Randevu Oluştur
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Listeye Dön
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            async function veterinerleriGetir() {
+
+                const hizmet = document.getElementById("HizmetId");
+                const liste = document.getElementById("VeterinerId");
+
+                if (!(hizmet instanceof HTMLSelectElement) ||
+                    !(liste instanceof HTMLSelectElement)) {
+                    return;
+                }
+
+                const hizmetId = hizmet.value;
+                const seciliVeteriner = liste.value;
+
+                liste.innerHTML = "";
+                liste.add(new Option("Veteriner seçiniz", ""));
+
+                if (!hizmetId) {
+                    return;
+                }
+
+                try {
+                    const cevap = await fetch(
+                        '@Url.Action("HizmeteGoreVeterinerler", "Randevular")'
+                        + "?hizmetId=" + encodeURIComponent(hizmetId)
+                    );
+
+                    if (!cevap.ok) {
+                        throw new Error("Liste yüklenemedi.");
+                    }
+
+                    const data = await cevap.json();
+
+                    if (hizmet.value !== hizmetId) {
+                        return;
+                    }
+
+                    for (const veteriner of data) {
+                        liste.add(new Option(
+                            veteriner.adSoyad,
+                            veteriner.id
+                        ));
+                    }
+
+                    liste.value = seciliVeteriner;
+
+                } catch {
+                    alert("Veteriner listesi yüklenemedi.");
+                }
+            }
+
+            document.getElementById("HizmetId")
+                ?.addEventListener("change", veterinerleriGetir);
+
+            veterinerleriGetir();
+        });
+    </script>
+}

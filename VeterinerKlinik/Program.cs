@@ -1,3 +1,4 @@
+using VeterinerKlinik.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinik.Data;
@@ -24,6 +25,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<RandevuService>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())

@@ -1,0 +1,58 @@
+@model VeterinerKlinik.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Detayları";
+}
+
+<h1>Randevu Detayları</h1>
+
+<hr />
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+
+            <dt class="col-sm-4">Evcil Hayvan</dt>
+            <dd class="col-sm-8">@Model.EvcilHayvan?.Ad</dd>
+
+            <dt class="col-sm-4">Veteriner</dt>
+            <dd class="col-sm-8">
+                @Model.Veteriner?.Ad @Model.Veteriner?.Soyad
+            </dd>
+
+            <dt class="col-sm-4">Hizmet</dt>
+            <dd class="col-sm-8">@Model.Hizmet?.Ad</dd>
+
+            <dt class="col-sm-4">Başlangıç Tarihi</dt>
+            <dd class="col-sm-8">
+                @Model.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")
+            </dd>
+
+            <dt class="col-sm-4">Bitiş Tarihi</dt>
+            <dd class="col-sm-8">
+                @Model.BitisTarihi.ToString("dd.MM.yyyy HH:mm")
+            </dd>
+
+            <dt class="col-sm-4">Randevu Süresi</dt>
+            <dd class="col-sm-8">@Model.SureDakika dakika</dd>
+
+            <dt class="col-sm-4">Ücret</dt>
+            <dd class="col-sm-8">@Model.Ucret.ToString("N2") TL</dd>
+
+            <dt class="col-sm-4">Durum</dt>
+            <dd class="col-sm-8">@Model.Durum</dd>
+
+            <dt class="col-sm-4">Muayene Notu</dt>
+            <dd class="col-sm-8">
+                @(Model.MuayeneNotu ?? "Henüz muayene notu eklenmedi.")
+            </dd>
+
+        </dl>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">
+        Listeye Dön
+    </a>
+</div>

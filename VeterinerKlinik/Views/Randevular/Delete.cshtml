@@ -1,0 +1,57 @@
+@model VeterinerKlinik.Models.Randevu
+
+@{
+    var adminMi = User.IsInRole("Admin");
+
+    ViewData["Title"] = adminMi
+        ? "Randevu Sil"
+        : "Randevu İptal Et";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="alert alert-warning">
+    @if (adminMi)
+    {
+        <p>Bu randevuyu kalıcı olarak silmek istediğinizden emin misiniz?</p>
+    }
+    else
+    {
+        <p>Bu randevuyu iptal etmek istediğinizden emin misiniz?</p>
+    }
+</div>
+
+<dl class="row">
+    <dt class="col-sm-4">Evcil Hayvan</dt>
+    <dd class="col-sm-8">@Model.EvcilHayvan?.Ad</dd>
+
+    <dt class="col-sm-4">Veteriner</dt>
+    <dd class="col-sm-8">
+        @Model.Veteriner?.Ad @Model.Veteriner?.Soyad
+    </dd>
+
+    <dt class="col-sm-4">Hizmet</dt>
+    <dd class="col-sm-8">@Model.Hizmet?.Ad</dd>
+
+    <dt class="col-sm-4">Randevu Tarihi</dt>
+    <dd class="col-sm-8">
+        @Model.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")
+    </dd>
+
+    <dt class="col-sm-4">Ücret</dt>
+    <dd class="col-sm-8">@Model.Ucret.ToString("N2") TL</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        @(adminMi ? "Randevuyu Sil" : "Randevuyu İptal Et")
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Vazgeç
+    </a>
+
+</form>
