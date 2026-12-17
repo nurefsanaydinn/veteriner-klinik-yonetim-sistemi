@@ -1,8 +1,140 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    .hero {
+        background: linear-gradient(120deg, #e8f5f1, #f3f8ff);
+        padding: 85px 25px;
+        border-radius: 20px;
+        margin-top: 25px;
+    }
+
+    .hero h1 {
+        color: #174c43;
+        font-size: 45px;
+        font-weight: 700;
+    }
+
+    .hero p {
+        color: #536b65;
+        font-size: 18px;
+        max-width: 650px;
+        margin: 20px auto;
+    }
+
+    .main-btn {
+        background-color: #208875;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .main-btn:hover {
+        background-color: #176b5c;
+        color: white;
+    }
+
+    .section-title {
+        color: #174c43;
+        font-weight: 700;
+        margin-bottom: 35px;
+    }
+
+    .service-card {
+        border: none;
+        border-radius: 15px;
+        padding: 28px 18px;
+        height: 100%;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        transition: transform .2s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .service-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .info-section {
+        background: #f2f8f6;
+        border-radius: 18px;
+        padding: 40px 20px;
+    }
+</style>
+
+<div class="hero text-center">
+    <div class="service-icon">🐾</div>
+    <h1>Minik Dostlarınız Emin Ellerde!</h1>
+    <p>
+        Veteriner Klinik Yönetim Sistemi ile sevimli dostlarınızın
+        sağlık süreçlerini, aşı takvimlerini ve randevularını
+        kolayca takip edin.
+    </p>
+
+    <a href="/Identity/Account/Login" class="main-btn">
+        Giriş Yap
+    </a>
+
+    <a href="/Identity/Account/Register" class="main-btn">
+        Üye Ol
+    </a>
+</div>
+
+<div class="container py-5">
+    <h2 class="text-center section-title">Hizmetlerimiz</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card service-card text-center">
+                <div class="service-icon">🩺</div>
+                <h4>Veteriner Hizmetleri</h4>
+                <p>
+                    Veteriner hekimlerimizi ve sundukları
+                    hizmetleri görüntüleyin.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card service-card text-center">
+                <div class="service-icon">📅</div>
+                <h4>Randevu Yönetimi</h4>
+                <p>
+                    Uygun saatleri inceleyin ve
+                    randevu işlemlerinizi gerçekleştirin.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card service-card text-center">
+                <div class="service-icon">💉</div>
+                <h4>Aşı Takibi</h4>
+                <p>
+                    Minik dostlarınızın aşı takvimlerini
+                    kolayca takip edin.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="info-section text-center">
+        <h2 class="section-title">Dostlarınızın Sağlığı Önceliğimiz!</h2>
+        <p>
+            Kullanıcı dostu sistemimiz sayesinde klinik işlemlerinizi
+            tek bir platform üzerinden yönetebilirsiniz.
+        </p>
+        <a href="/Identity/Account/Register" class="main-btn">
+            Hemen Üye Ol
+        </a>
+    </div>
 </div>

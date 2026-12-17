@@ -1,63 +1,131 @@
 ﻿@{
-    ViewData["Title"] = "Admin Paneli";
+    ViewData["Title"] = "Yönetim Paneli";
 }
 
-<h1>Veteriner Kliniği Yönetim Paneli</h1>
-<p>Hoş geldiniz, @User.Identity?.Name</p>
+<style>
+    .admin-header {
+        background: linear-gradient(120deg, #174c43, #278875);
+        color: white;
+        padding: 35px;
+        border-radius: 16px;
+        margin: 20px 0 30px;
+    }
 
-<div class="row g-3 mt-3">
+        .admin-header h1 {
+            font-weight: 700;
+        }
+
+    .admin-card {
+        border: none;
+        border-radius: 14px;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        transition: .2s;
+    }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,.10);
+        }
+
+    .admin-icon {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .admin-card h5 {
+        color: #174c43;
+        font-weight: 700;
+    }
+
+    .admin-card p {
+        color: #6c757d;
+        min-height: 48px;
+    }
+
+    .admin-btn {
+        background: #208875;
+        color: white;
+        border-radius: 8px;
+        padding: 9px 20px;
+    }
+
+        .admin-btn:hover {
+            background: #176b5c;
+            color: white;
+        }
+</style>
+
+<div class="admin-header">
+    <h1>Yönetim Paneli</h1>
+    <p class="mb-0">
+        Hoş geldiniz, @User.Identity?.Name
+    </p>
+    <p class="mt-2 mb-0">
+        Veteriner kliniğinizin yönetim işlemlerini buradan gerçekleştirebilirsiniz.
+    </p>
+</div>
+
+<h4 class="mb-3">Yönetim İşlemleri</h4>
+
+<div class="row g-4">
 
     <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5>Hizmet Yönetimi</h5>
-                <p>Hizmetleri ve ücretleri düzenleyin.</p>
-                <a asp-controller="Hizmetler" asp-action="Index"
-                   class="btn btn-primary">Yönet</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
+        <div class="card admin-card">
+            <div class="card-body p-4">
+                <div class="admin-icon">🩺</div>
                 <h5>Veteriner Yönetimi</h5>
-                <p>Veterinerleri ve hizmetlerini düzenleyin.</p>
+                <p>Veterinerleri ve sundukları hizmetleri yönetin.</p>
                 <a asp-controller="Veterinerler" asp-action="Index"
-                   class="btn btn-primary">Yönet</a>
+                   class="btn admin-btn">Yönet</a>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5>Klinik Çalışma Saatleri</h5>
-                <p>Kliniğin açık olduğu saatleri belirleyin.</p>
+        <div class="card admin-card">
+            <div class="card-body p-4">
+                <div class="admin-icon">💊</div>
+                <h5>Hizmet Yönetimi</h5>
+                <p>Klinikte sunulan hizmetleri ve ücretleri düzenleyin.</p>
+                <a asp-controller="Hizmetler" asp-action="Index"
+                   class="btn admin-btn">Yönet</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card admin-card">
+            <div class="card-body p-4">
+                <div class="admin-icon">🕒</div>
+                <h5>Çalışma Saatleri</h5>
+                <p>Kliniğin açık olduğu günleri ve saatleri belirleyin.</p>
                 <a asp-controller="KlinikCalismaSaatleri" asp-action="Index"
-                   class="btn btn-primary">Yönet</a>
+                   class="btn admin-btn">Yönet</a>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
+        <div class="card admin-card">
+            <div class="card-body p-4">
+                <div class="admin-icon">📅</div>
                 <h5>Veteriner Müsaitlikleri</h5>
-                <p>Veterinerlerin çalışma saatlerini düzenleyin.</p>
+                <p>Veterinerlerin uygun çalışma saatlerini düzenleyin.</p>
                 <a asp-controller="Musaitlikler" asp-action="Index"
-                   class="btn btn-primary">Yönet</a>
+                   class="btn admin-btn">Yönet</a>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
+        <div class="card admin-card">
+            <div class="card-body p-4">
+                <div class="admin-icon">👥</div>
                 <h5>Kullanıcı Yönetimi</h5>
-                <p>Kullanıcılara veteriner yetkisi verin.</p>
+                <p>Kullanıcıları görüntüleyin ve veteriner yetkilerini yönetin.</p>
                 <a asp-controller="Admin" asp-action="Kullanicilar"
-                   class="btn btn-primary">Yönet</a>
+                   class="btn admin-btn">Yönet</a>
             </div>
         </div>
     </div>

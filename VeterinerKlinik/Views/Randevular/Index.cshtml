@@ -5,200 +5,228 @@
     ViewData["Title"] = "Randevular";
 }
 
-<h1>Randevular</h1>
+<style>
+    .appointment-header {
+        background: linear-gradient(120deg, #174c43, #278875);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin: 20px 0 25px;
+    }
 
-@if (User.IsInRole("Admin") || User.IsInRole("Üye"))
-{
-    <p>
-        <a asp-action="Create" class="btn btn-primary">
-            Yeni Randevu Oluştur
-        </a>
+        .appointment-header h2 {
+            font-weight: 700;
+        }
+
+    .appointment-table {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    }
+
+        .appointment-table thead {
+            background: #eaf4f1;
+            color: #174c43;
+        }
+
+        .appointment-table th,
+        .appointment-table td {
+            padding: 14px 12px;
+            vertical-align: middle;
+        }
+
+    .new-appointment {
+        background: #208875;
+        color: white;
+        border-radius: 8px;
+        padding: 10px 20px;
+        text-decoration: none;
+    }
+
+        .new-appointment:hover {
+            background: #176b5c;
+            color: white;
+        }
+
+    .empty-appointments {
+        background: #f1f8f6;
+        padding: 35px;
+        border-radius: 12px;
+        text-align: center;
+        color: #536b65;
+    }
+</style>
+
+<div class="appointment-header">
+    <h2>Randevu Yönetimi</h2>
+    <p class="mb-0">
+        Randevularınızı görüntüleyebilir ve işlemlerinizi yönetebilirsiniz.
     </p>
-}
+</div>
 
-<div class="table-responsive">
-    <table class="table table-striped table-bordered align-middle">
-        <thead>
-            <tr>
-                <th>Evcil Hayvan</th>
-                <th>Veteriner</th>
-                <th>Hizmet</th>
-                <th>Başlangıç</th>
-                <th>Bitiş</th>
-                <th>Süre</th>
-                <th>Ücret</th>
-                <th>Durum</th>
-                <th>İşlemler</th>
-            </tr>
-        </thead>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h4>Randevu Listesi</h4>
 
-        <tbody>
-            @foreach (var item in Model)
-            {
+    @if (User.IsInRole("Admin") || User.IsInRole("Üye"))
+    {
+        <a asp-action="Create" class="new-appointment">
+            + Yeni Randevu Oluştur
+        </a>
+    }
+</div>
+
+@if (Model.Any())
+{
+    <div class="table-responsive appointment-table">
+        <table class="table table-hover mb-0 appointment-table">
+            <thead>
                 <tr>
-                    <td>@item.EvcilHayvan?.Ad</td>
+                    <th>Evcil Hayvan</th>
+                    <th>Veteriner</th>
+                    <th>Hizmet</th>
+                    <th>Başlangıç</th>
+                    <th>Bitiş</th>
+                    <th>Süre</th>
+                    <th>Ücret</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
 
-                    <td>
-                        @item.Veteriner?.Ad
-                        @item.Veteriner?.Soyad
-                    </td>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@item.EvcilHayvan?.Ad</strong></td>
 
-                    <td>@item.Hizmet?.Ad</td>
+                        <td>
+                            @item.Veteriner?.Ad @item.Veteriner?.Soyad
+                        </td>
 
-                    <td>
-                        @item.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")
-                    </td>
+                        <td>@item.Hizmet?.Ad</td>
 
-                    <td>
-                        @item.BitisTarihi.ToString("dd.MM.yyyy HH:mm")
-                    </td>
+                        <td>@item.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")</td>
 
-                    <td>@item.SureDakika dk</td>
+                        <td>@item.BitisTarihi.ToString("dd.MM.yyyy HH:mm")</td>
 
-                    <td>@item.Ucret.ToString("N2") TL</td>
+                        <td>@item.SureDakika dk</td>
 
-                    <td>
-                        @switch (item.Durum)
-                        {
-                            case RandevuDurumu.Bekliyor:
-                                <span class="badge bg-warning text-dark">
-                                    Bekliyor
-                                </span>
-                                break;
+                        <td>@item.Ucret.ToString("N2") TL</td>
 
-                            case RandevuDurumu.Onaylandi:
-                                <span class="badge bg-success">
-                                    Onaylandı
-                                </span>
-                                break;
-
-                            case RandevuDurumu.Reddedildi:
-                                <span class="badge bg-danger">
-                                    Reddedildi
-                                </span>
-                                break;
-
-                            case RandevuDurumu.Tamamlandi:
-                                <span class="badge bg-primary">
-                                    Tamamlandı
-                                </span>
-                                break;
-
-                            case RandevuDurumu.IptalEdildi:
-                                <span class="badge bg-secondary">
-                                    İptal Edildi
-                                </span>
-                                break;
-                        }
-                    </td>
-
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@item.Id"
-                           class="btn btn-info btn-sm mb-1">
-                            Detay
-                        </a>
-
-                        @if ((User.IsInRole("Admin") ||
-                              User.IsInRole("Üye")) &&
-                              item.Durum == RandevuDurumu.Bekliyor)
-                        {
-                            <a asp-action="Edit"
-                               asp-route-id="@item.Id"
-                               class="btn btn-warning btn-sm mb-1">
-                                Düzenle
-                            </a>
-                        }
-
-                        @if (User.IsInRole("Admin") ||
-                             User.IsInRole("Veteriner"))
-                        {
-                            @if (item.Durum == RandevuDurumu.Bekliyor)
+                        <td>
+                            @switch (item.Durum)
                             {
-                                @if (item.BaslangicTarihi > DateTime.Now)
-                                {
-                                    <form asp-action="Onayla"
-                                          method="post"
-                                          class="d-inline">
-                                        <input type="hidden"
-                                               name="id"
-                                               value="@item.Id" />
+                                case RandevuDurumu.Bekliyor:
+                                    <span class="badge bg-warning text-dark">Bekliyor</span>
+                                    break;
 
-                                        <button type="submit"
-                                                class="btn btn-success btn-sm mb-1">
-                                            Onayla
+                                case RandevuDurumu.Onaylandi:
+                                    <span class="badge bg-success">Onaylandı</span>
+                                    break;
+
+                                case RandevuDurumu.Reddedildi:
+                                    <span class="badge bg-danger">Reddedildi</span>
+                                    break;
+
+                                case RandevuDurumu.Tamamlandi:
+                                    <span class="badge bg-primary">Tamamlandı</span>
+                                    break;
+
+                                case RandevuDurumu.IptalEdildi:
+                                    <span class="badge bg-secondary">İptal Edildi</span>
+                                    break;
+                            }
+                        </td>
+
+                        <td style="min-width: 190px;">
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-info btn-sm mb-1">
+                                Detay
+                            </a>
+
+                            @if ((User.IsInRole("Admin") || User.IsInRole("Üye")) &&
+                                 item.Durum == RandevuDurumu.Bekliyor)
+                            {
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm mb-1">
+                                    Düzenle
+                                </a>
+                            }
+
+                            @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+                            {
+                                @if (item.Durum == RandevuDurumu.Bekliyor)
+                                {
+                                    @if (item.BaslangicTarihi > DateTime.Now)
+                                    {
+                                        <form asp-action="Onayla" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-success btn-sm mb-1">
+                                                Onayla
+                                            </button>
+                                        </form>
+                                    }
+
+                                    <form asp-action="Reddet" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm mb-1">
+                                            Reddet
                                         </button>
                                     </form>
                                 }
 
-                                <form asp-action="Reddet"
-                                      method="post"
-                                      class="d-inline">
-                                    <input type="hidden"
-                                           name="id"
-                                           value="@item.Id" />
+                                @if (item.Durum == RandevuDurumu.Onaylandi &&
+                                     item.BaslangicTarihi <= DateTime.Now)
+                                {
+                                    <form asp-action="Tamamla" method="post" class="mt-2">
+                                        <input type="hidden" name="id" value="@item.Id" />
 
-                                    <button type="submit"
-                                            class="btn btn-danger btn-sm mb-1">
-                                        Reddet
-                                    </button>
-                                </form>
+                                        <textarea name="muayeneNotu"
+                                                  class="form-control mb-2"
+                                                  placeholder="Muayene notu giriniz"
+                                                  maxlength="2000"
+                                                  required></textarea>
+
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            Muayeneyi Tamamla
+                                        </button>
+                                    </form>
+                                }
                             }
 
-                            @if (item.Durum == RandevuDurumu.Onaylandi &&
-                                 item.BaslangicTarihi <= DateTime.Now)
+                            @if (User.IsInRole("Admin"))
                             {
-                                <form asp-action="Tamamla"
-                                      method="post"
-                                      class="mt-2">
-
-                                    <input type="hidden"
-                                           name="id"
-                                           value="@item.Id" />
-
-                                    <textarea name="muayeneNotu"
-                                              class="form-control mb-2"
-                                              placeholder="Muayene notu giriniz"
-                                              maxlength="2000"
-                                              required></textarea>
-
-                                    <button type="submit"
-                                            class="btn btn-primary btn-sm">
-                                        Muayeneyi Tamamla
-                                    </button>
-                                </form>
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-outline-danger btn-sm mb-1">
+                                    Sil
+                                </a>
                             }
-                        }
-
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <a asp-action="Delete"
-                               asp-route-id="@item.Id"
-                               class="btn btn-outline-danger btn-sm mb-1">
-                                Sil
-                            </a>
-                        }
-                        else if (User.IsInRole("Üye") &&
-                                 item.BaslangicTarihi > DateTime.Now &&
-                                 (item.Durum == RandevuDurumu.Bekliyor ||
-                                  item.Durum == RandevuDurumu.Onaylandi))
-                        {
-                            <a asp-action="Delete"
-                               asp-route-id="@item.Id"
-                               class="btn btn-outline-danger btn-sm mb-1">
-                                İptal Et
-                            </a>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
-
-@if (!Model.Any())
+                            else if (User.IsInRole("Üye") &&
+                                     item.BaslangicTarihi > DateTime.Now &&
+                                     (item.Durum == RandevuDurumu.Bekliyor ||
+                                      item.Durum == RandevuDurumu.Onaylandi))
+                            {
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-outline-danger btn-sm mb-1">
+                                    İptal Et
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
 {
-    <div class="alert alert-info">
-        Henüz randevu kaydı bulunmamaktadır.
+    <div class="empty-appointments">
+        <div style="font-size: 40px;">📅</div>
+        <h5>Henüz randevu bulunmuyor.</h5>
+        <p class="mb-0">Yeni bir randevu oluşturarak başlayabilirsiniz.</p>
     </div>
 }
