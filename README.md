@@ -74,7 +74,7 @@ MCP sunucusu `/mcp` uç noktasında yetkilendirme ile korunmaktadır ve aşağı
 ## 7. Kurulum ve Çalıştırma
 1. Depoyu klonlayın:
    ```bash
-   git clone [https://github.com/nurefsanaydinn/veteriner-klinik-yonetim-sistemi.git](https://github.com/nurefsanaydinn/veteriner-klinik-yonetim-sistemi.git)
+   git clone https://github.com/nurefsanaydinn/veteriner-klinik-yonetim-sistemi.git
    cd veteriner-klinik-yonetim-sistemi/VeterinerKlinik
    ```
 2. `appsettings.json` veya **User Secrets** üzerinden veritabanı bağlantı dizesini ve başlangıç Admin bilgilerini (`AdminSettings:Email`, `AdminSettings:Password`) yapılandırın.
