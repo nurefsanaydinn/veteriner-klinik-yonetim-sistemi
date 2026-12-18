@@ -88,4 +88,15 @@ MCP sunucusu `/mcp` uç noktasında yetkilendirme ile korunmaktadır ve aşağı
    ```
 
 ## 8. Ekran Görüntüleri
-*(Uygulama arayüzü ve MCP istemci çağrısı ekran görüntüleri buraya eklenecektir.)*
+
+### Ana Sayfa
+![Ana Sayfa](screenshots/anasayfa.png)
+
+### Randevu Alma Ekranı
+![Randevu Alma](screenshots/randevu-alma.png)
+
+### Admin Paneli
+![Admin Paneli](screenshots/admin-paneli.png)
+
+### MCP Inspector - `uygun_saatler` Aracı Çağrısı
+![MCP Inspector uygun_saatler](screenshots/mcp-uygun-saatler.png)
